@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clockwork Greenhouse — a shifting hedge maze</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand">
+      <span id="brand-gear" aria-hidden="true">&#9881;</span>
+      <div>
+        <h1>Clockwork Greenhouse</h1>
+        <p id="brand-sub">The hedges wind themselves. Find 3 brass seeds, then reach the exit gate.</p>
+      </div>
+    </div>
+    <div id="hud-stats">
+      <div class="stat"><span class="stat-label">Level</span><span class="stat-value" id="hud-level">1 / 3</span></div>
+      <div class="stat"><span class="stat-label">Time</span><span class="stat-value" id="hud-time">0:00</span></div>
+      <div class="stat"><span class="stat-label">Steps</span><span class="stat-value" id="hud-steps">0</span></div>
+      <div class="stat"><span class="stat-label">Brass seeds</span><span class="stat-value" id="hud-seeds">&#9679; &#9675; &#9675;</span></div>
+      <div class="stat"><span class="stat-label">Exit</span><span class="stat-value" id="hud-exit">Locked</span></div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="780" height="560"></canvas>
+      <div id="board-foot">
+        <span id="event-line">The greenhouse is quiet. The gears are still.</span>
+        <button id="sound-btn" type="button">Sound: on</button>
+      </div>
+      <div id="banner" class="hidden">
+        <div id="banner-card">
+          <h2 id="banner-title">Level complete</h2>
+          <p id="banner-text"></p>
+          <button id="banner-btn" type="button">Continue</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="side">
+      <div class="panel">
+        <h2>Greenhouse map</h2>
+        <canvas id="minimap" width="220" height="170"></canvas>
+        <p class="panel-note">The map fills in as you explore. Gold dot: you. Green arch: exit.</p>
+      </div>
+      <div class="panel">
+        <h2>Hedge clock</h2>
+        <div id="clock-bar"><div id="clock-fill"></div></div>
+        <p class="panel-note" id="clock-note">Brass gates shift every 18 seconds. Watch the gears wind up.</p>
+      </div>
+      <div class="panel">
+        <h2>How to play</h2>
+        <ul id="help-list">
+          <li><strong>WASD / Arrow keys</strong> — walk the paths</li>
+          <li><strong>Click a tile</strong> — auto-walk there (shortest route)</li>
+          <li><strong>R</strong> — restart this level &middot; <strong>P</strong> — pause</li>
+          <li>Collect <strong>3 brass seeds</strong> to unlock the exit gate</li>
+          <li>Brass gates open and close as the clock winds — shortcuts come and go</li>
+        </ul>
+      </div>
+      <div class="panel legend">
+        <h2>Legend</h2>
+        <ul>
+          <li><span class="sw sw-seed"></span> Brass seed</li>
+          <li><span class="sw sw-exit"></span> Exit gate</li>
+          <li><span class="sw sw-gate"></span> Clockwork gate</li>
+          <li><span class="sw sw-you"></span> You, the gardener</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <div id="title-screen">
+    <div id="title-card">
+      <div id="title-gear" aria-hidden="true">&#9881;</div>
+      <h2>Clockwork Greenhouse</h2>
+      <p class="title-tag">A maze of living hedges, wound by brass gears.</p>
+      <p>Every 18 seconds the greenhouse clock winds up and its brass gates swing — shortcuts open, others close. Gather the <strong>3 brass seeds</strong> hidden in each wing, then slip out through the <strong>exit gate</strong> before the hedges rearrange your route.</p>
+      <ul>
+        <li><strong>WASD / Arrows</strong> to walk, or <strong>click</strong> a tile to auto-walk</li>
+        <li>Your <strong>map fills in</strong> as you explore; the clock bar warns before each shift</li>
+        <li>Three wings, each larger than the last. Time and steps are counted.</li>
+      </ul>
+      <button id="start-btn" type="button">Wind the clock &amp; start</button>
+      <p class="title-foot">Keyboard + mouse &middot; sound on for gear clicks &middot; press Enter to start</p>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
